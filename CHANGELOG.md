@@ -7,6 +7,11 @@ Todas as mudanças que importam para quem usa o plugin `speak` ficam aqui. O for
 
 ## [Não lançado]
 
+## [0.36.7] - 2026-12-01
+
+### Corrigido
+- **Board soa como entre programadores.** A voz abria o "o"; agora sai "bôurd", com o "ô" fechado, escolhido de ouvido.
+
 ## [0.36.6] - 2026-11-27
 
 ### Corrigido
@@ -626,7 +631,8 @@ Todas as mudanças que importam para quem usa o plugin `speak` ficam aqui. O for
 ### Adicionado
 - Primeira versão do plugin `speak`: ganchos em Python, comandos de barra, tamanho do resumo e escolha da voz.
 
-[Não lançado]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.6...HEAD
+[Não lançado]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.7...HEAD
+[0.36.7]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.6...v0.36.7
 [0.36.6]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.5...v0.36.6
 [0.36.5]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.4...v0.36.5
 [0.36.4]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.3...v0.36.4
