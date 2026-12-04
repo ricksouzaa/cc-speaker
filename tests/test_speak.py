@@ -241,8 +241,8 @@ class Filter(unittest.TestCase):
         with mock.patch.object(speak, 'DICTIONARIES', (words, os.path.join(tmp.name, 'none'))), \
                 mock.patch.object(speak, '_dictionary', None):
             self.assertEqual(speak.clean('O COMMON SECURITY SYSTEM e o modo DEBUG.'),
-                             'O Common Security System e o modo Debug.')
-            self.assertEqual(speak.clean('Os USERs e a FALHA.'), 'Os Users e a Falha.')
+                             'O Common sequiúritchi System e o modo Debug.')
+            self.assertEqual(speak.clean('Os USERs e a FALHA.'), 'Os iúzers e a Falha.')
             # three letters stay an acronym, and so does one the dictionary has only as a name
             self.assertEqual(speak.clean('O LOG, o IBGE e o CNPJ.'), 'O eleogê, o ibegeé e o ceenepejóta.')
         with mock.patch.object(speak, 'DICTIONARIES', (os.path.join(tmp.name, 'none'),)), \
@@ -269,7 +269,7 @@ class Filter(unittest.TestCase):
     def test_a_numbered_list_says_the_number_of_each_item(self):
         # the number that marks an item was dropped: indented with a tab, with spaces or not, it is said, as a letter is
         self.assertEqual(speak.full_text('Decida:\n\t1. Data: segunda.\n   2) Horário.\n3. Flag ou não.\n12. Fim'),
-                         'Decida. um, Data: segunda. dois, Horário. três, Flag ou não. doze, Fim.')
+                         'Decida. um, Data: segunda. dois, Horário. três, flégui ou não. doze, Fim.')
         self.assertEqual(speak.full_text('> 1. citado\n## 2. Título\n- 3. dentro de um marcador'),
                          'um, citado. dois, Título. três, dentro de um marcador.')
         # a number that does not mark an item stays as it was
@@ -294,6 +294,17 @@ class Filter(unittest.TestCase):
         self.assertEqual(speak.clean('A fila do RabbitMQ encheu; o Rabbit caiu.'), 'A fila do rébit-eme-quiú encheu; o rébit caiu.')
         self.assertEqual(speak.clean('O JSON e os JSONs da Anthropic.'), 'O djêison e os djêisons da êntrópic.')
         self.assertEqual(speak.clean('O board e os Boards do time.'), 'O bôurd e os bôurds do time.')
+        self.assertEqual(speak.clean('A policy e as policies do tenant, os Tests e as Keys.'),
+                         'A pólici e as pólicis do ténanti, os tésts e as quíis.')
+        self.assertEqual(speak.clean('O item continua em português.'), 'O item continua em português.')
+
+    def test_camel_case_names_are_split(self):
+        self.assertEqual(speak.clean('O PasswordPolicyService falhou.'), 'O pásuord pólici sérvici falhou.')
+        self.assertEqual(speak.clean('o item e o ItemRoleMapper'), 'o item e o áitem rôuli méper')
+        self.assertEqual(speak.clean('`DataDictionaryController`'), 'Data Dictionary contrôuler')
+        self.assertEqual(speak.clean('XMLHttpRequest'), 'xisemeéle Http rikuést')
+        self.assertEqual(speak.clean('GitHub, RabbitMQ, iPhone, eSocial, WhatsApp'),
+                         'guitirrâbe, rébit-eme-quiú, iPhone, eSocial, WhatsApp')
 
     def test_library_names_heard_and_chosen_are_respelt(self):
         # chosen by ear by Ricardo on 19/11/2026; Flyway sounded right as written
@@ -4990,7 +5001,7 @@ class Plugin(unittest.TestCase):
         self.assertEqual(hooks['modules'], ['./register.tsx'])
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'hooks', 'register.tsx')))
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'hooks', 'register.test.tsx')))
-        self.assertEqual(self.load('.claude-plugin', 'plugin.json')['version'], '0.36.7')
+        self.assertEqual(self.load('.claude-plugin', 'plugin.json')['version'], '0.37.0')
 
     def test_removed_pieces_are_gone(self):
         for rel in ('prompts', 'tests/test_speak_prompt.py', 'hooks/speak-cut.sh', 'skills'):

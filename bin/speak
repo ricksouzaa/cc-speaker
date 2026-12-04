@@ -835,6 +835,32 @@ RESPELL.update({'JSON': 'djêison', 'JSONS': 'djêisons', 'ANTHROPIC': 'êntróp
 # Board, heard wrong by Ricardo on 01/12/2026: the "o" is closed, as in "ô". "bôurd", chosen by ear over "bôrd",
 # "bôrdi" and "bôrde".
 RESPELL.update({'BOARD': 'bôurd', 'BOARDS': 'bôurds'})
+# The English names of the Smart Platform code (classes, annotations, components), chosen by ear by Ricardo between
+# 01/12 and 04/12/2026 on a page with three spellings each, in the sentence "Abri o ... ontem."; the plural adds the
+# "s". Date, select and sort stayed as they were. Item and role are Portuguese words too ("o item", "que ele role"):
+# respelled only inside a class name (IDENTIFIER_RESPELL, below).
+SMART_WORDS = {
+    'ABSTRACT': 'ébstréct', 'ACCESS': 'écsses', 'APP': 'épi', 'AUDIT': 'áudit', 'CACHE': 'quéchi',
+    'CHANGE': 'tchêinji', 'CHECK': 'tchéqui', 'CLAIM': 'clêim', 'CLIENT': 'cláiênt', 'COLLECTION': 'coléquichon',
+    'COLUMN': 'cólum', 'COMPANY': 'cômpani', 'COMPONENT': 'compôunent', 'CONFIG': 'cônfig',
+    'CONFIGURATION': 'confighiurêichon', 'CONFLICT': 'cónflicti', 'CONTEXT': 'côntecst', 'CONTRACT': 'cóntrect',
+    'CONTROLLER': 'contrôuler', 'CREATE': 'cri-êit', 'DATABASE': 'dêitabêisi', 'ENTITY': 'éntiti',
+    'ENTRY': 'éntchri', 'EXCEPTION': 'ecsépichon', 'FIELD': 'fíld', 'FILTER': 'fílter', 'FLAG': 'flégui',
+    'FORM': 'fórmi', 'GUARD': 'guárd', 'IDENTITY': 'aidêntitchi', 'INPUT': 'ímputi', 'KEY': 'quíi',
+    'LAYOUT': 'lêiaut', 'LOG': 'lógui', 'LOOKUP': 'lukâp', 'MAPPER': 'méper', 'MASK': 'mésk', 'MODULE': 'módiul',
+    'OPEN': 'ôupem', 'OPTION': 'ópichon', 'PAGE': 'pêiji', 'PARAMETER': 'parâmiter', 'PASSWORD': 'pásuord',
+    'POLICY': 'pólici', 'PROOF': 'prúfi', 'PROPERTY': 'próperti', 'REFRESH': 'rifréch', 'REFUSAL': 'rifiúzal',
+    'REQUIRED': 'requáiârd', 'ROW': 'rôuu', 'RULE': 'rúle', 'SAMPLE': 'sâmpol', 'SCOPE': 'scôupe',
+    'SECURITY': 'sequiúritchi', 'SERVICE': 'sérvici', 'SESSION': 'séchan', 'SHELL': 'chél', 'SMOKE': 'smôuk',
+    'SOURCE': 'sórci', 'STATE': 'stêite', 'STRATEGY': 'strátedji', 'TAB': 'téb', 'TAX': 'técs',
+    'TENANT': 'ténanti', 'TEST': 'tést', 'TITLE': 'táitou', 'TYPE': 'táip', 'UNIQUE': 'iuníqui', 'USER': 'iúzer',
+    'VALIDATION': 'validêichan', 'VALUE': 'véliu', 'VERSION': 'vêrchon'}
+RESPELL.update(SMART_WORDS)
+RESPELL.update({word + 'S': spoken + 's' for word, spoken in SMART_WORDS.items() if word[-1] not in 'SXHY'})
+RESPELL.update({'COMPANIES': 'cômpanis', 'ENTITIES': 'éntitis', 'ENTRIES': 'éntchris', 'IDENTITIES': 'aidêntitchis',
+                'POLICIES': 'pólicis', 'PROPERTIES': 'própertis', 'STRATEGIES': 'strátedjis', 'ACCESSES': 'écsses',
+                'TAXES': 'técses', 'KEYS': 'quíis'})
+IDENTIFIER_RESPELL = {'ITEM': 'áitem', 'ITEMS': 'áitems', 'ROLE': 'rôuli', 'ROLES': 'rôulis'}
 # A verb written like a noun that has an accent ("eu publico" and "o público"): without the accent the engine says the
 # noun, which it has heard more. The accent on the syllable the verb stresses makes it say the verb.
 RESPELL.update({'PUBLICO': 'publíco', 'INICIO': 'inicío', 'TERMINO': 'termíno', 'CALCULO': 'calcúlo',
@@ -862,6 +888,29 @@ def english_ci_cd(text):
 
 
 SUFFIXES = {'rc': 'érre cê', 'beta': 'beta', 'alpha': 'alfa'}  # 0.25.0-rc1
+
+
+# Names glued in CamelCase, which Ricardo asked on 04/12/2026 to hear word by word: the engine said
+# PasswordPolicyService as one long word. Not split: a name already respelled whole (GitHub, RabbitMQ), one with a
+# part of a single letter (iPhone, eSocial) and these, said as one word.
+NO_SPLIT = frozenset(('WHATSAPP', 'OPENAI'))
+
+
+def _split_name(match):
+    word = match.group(0)
+    if word.upper() in RESPELL or word.upper() in NO_SPLIT:
+        return word
+    parts = re.findall(r'[A-Z]{2,}s(?![a-z])|[A-Z]+(?![a-z])|[A-Z]?[a-z]+', word)
+    if any(len(part) < 2 for part in parts):
+        return word
+    return ' '.join(IDENTIFIER_RESPELL.get(part.upper(), part) for part in parts)
+
+
+def split_names(text):
+    """PasswordPolicyService -> "Password Policy Service", XMLHttpRequest -> "XML Http Request", userId -> "user Id":
+    each English word then goes respelled, and an acronym spelled. Item and role, Portuguese words too, are respelled
+    here, where they can only be English."""
+    return re.sub(r'(?<![\w-])(?=[A-Za-z]*[a-z][A-Z])[A-Za-z]+(?![\w-])', _split_name, text)
 
 
 def _letter_mark(match):
@@ -895,6 +944,7 @@ def clean(text):
     text = re.sub(r'\bHEAD\b', '', text)
     text = english_ci_cd(text)
     text = fiscal_documents(text)
+    text = split_names(text)
     text = spelled_acronyms(text)
     text = text.replace('·', ', ')
     text = re.sub(r'(?i)\b(ramos?|branch|worktree)\s+(?=[\w./-]*[-_\d/])[\w/-]+(?:\.[\w/-]+)*', r'\1', text)  # branch name

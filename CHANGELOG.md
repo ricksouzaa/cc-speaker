@@ -7,6 +7,14 @@ Todas as mudanças que importam para quem usa o plugin `speak` ficam aqui. O for
 
 ## [Não lançado]
 
+## [0.37.0] - 2026-12-04
+
+### Adicionado
+- **Nomes emendados são lidos palavra por palavra.** Um nome de classe como PasswordPolicyService era dito como uma palavra só, comprida e embolada; agora sai "Password Policy Service", e cada palavra em inglês ganha a sua pronúncia. Siglas no meio do nome são soletradas, como em XMLHttpRequest. Nomes que já tinham pronúncia própria, como GitHub e RabbitMQ, ficam como estavam.
+
+### Corrigido
+- **Setenta palavras em inglês do código soam como entre programadores.** São nomes comuns em classes e componentes, como service, controller, policy, tenant, field, user, test e password, além dos plurais. Cada uma foi escolhida de ouvido entre três jeitos de falar. Item e role mudam só dentro de um nome de classe, porque também são palavras do português.
+
 ## [0.36.7] - 2026-12-01
 
 ### Corrigido
@@ -631,7 +639,8 @@ Todas as mudanças que importam para quem usa o plugin `speak` ficam aqui. O for
 ### Adicionado
 - Primeira versão do plugin `speak`: ganchos em Python, comandos de barra, tamanho do resumo e escolha da voz.
 
-[Não lançado]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.7...HEAD
+[Não lançado]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.0...HEAD
+[0.37.0]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.7...v0.37.0
 [0.36.7]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.6...v0.36.7
 [0.36.6]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.5...v0.36.6
 [0.36.5]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.4...v0.36.5
