@@ -836,31 +836,47 @@ RESPELL.update({'JSON': 'djêison', 'JSONS': 'djêisons', 'ANTHROPIC': 'êntróp
 # "bôrdi" and "bôrde".
 RESPELL.update({'BOARD': 'bôurd', 'BOARDS': 'bôurds'})
 # The English names of the Smart Platform code (classes, annotations, components), chosen by ear by Ricardo between
-# 01/12 and 04/12/2026 on a page with three spellings each, in the sentence "Abri o ... ontem."; the plural adds the
-# "s". Date, select and sort stayed as they were. Item and role are Portuguese words too ("o item", "que ele role"):
-# respelled only inside a class name (IDENTIFIER_RESPELL, below).
+# 01/12 and 08/12/2026 on two pages with three spellings each, in the sentence "Abri o ... ontem."; the plural adds the
+# "s". Left as the engine says them: date, select, sort, aspect, breadcrumb, catalog, dictionary, machine, metadata,
+# owner, persistence, registrar, repository, store, tree and widget. No spelling found yet: read, reader, record,
+# reference, resolver, right, route, screen, search, person, fixture, theme and dashboard; the English R at the start
+# of a word is a sound the Portuguese engine does not have. Item, role, editor and interceptor are Portuguese words
+# too ("o item", "que ele role"): respelled only inside a class name (IDENTIFIER_RESPELL, below).
 SMART_WORDS = {
-    'ABSTRACT': 'ébstréct', 'ACCESS': 'écsses', 'APP': 'épi', 'AUDIT': 'áudit', 'CACHE': 'quéchi',
-    'CHANGE': 'tchêinji', 'CHECK': 'tchéqui', 'CLAIM': 'clêim', 'CLIENT': 'cláiênt', 'COLLECTION': 'coléquichon',
+    'ABSTRACT': 'ábstrékt', 'ACCESS': 'écsses', 'APP': 'épi', 'AUDIT': 'áudit', 'CACHE': 'quéchi',
+    'CHANGE': 'tchêinji', 'CHECK': 'tchéqui', 'CLAIM': 'clêim', 'CLIENT': 'cláiênt', 'COLLECTION': 'coléquichan',
     'COLUMN': 'cólum', 'COMPANY': 'cômpani', 'COMPONENT': 'compôunent', 'CONFIG': 'cônfig',
-    'CONFIGURATION': 'confighiurêichon', 'CONFLICT': 'cónflicti', 'CONTEXT': 'côntecst', 'CONTRACT': 'cóntrect',
+    'CONFIGURATION': 'confighiurêichon', 'CONFLICT': 'cónflikt', 'CONTEXT': 'côntecst', 'CONTRACT': 'cóntrécti',
     'CONTROLLER': 'contrôuler', 'CREATE': 'cri-êit', 'DATABASE': 'dêitabêisi', 'ENTITY': 'éntiti',
-    'ENTRY': 'éntchri', 'EXCEPTION': 'ecsépichon', 'FIELD': 'fíld', 'FILTER': 'fílter', 'FLAG': 'flégui',
+    'ENTRY': 'éntchri', 'EXCEPTION': 'ecsépichon', 'FIELD': 'fíld', 'FILTER': 'fílter', 'FLAG': 'fléég',
     'FORM': 'fórmi', 'GUARD': 'guárd', 'IDENTITY': 'aidêntitchi', 'INPUT': 'ímputi', 'KEY': 'quíi',
     'LAYOUT': 'lêiaut', 'LOG': 'lógui', 'LOOKUP': 'lukâp', 'MAPPER': 'méper', 'MASK': 'mésk', 'MODULE': 'módiul',
-    'OPEN': 'ôupem', 'OPTION': 'ópichon', 'PAGE': 'pêiji', 'PARAMETER': 'parâmiter', 'PASSWORD': 'pásuord',
+    'OPEN': 'ôupem', 'OPTION': 'ópichon', 'PAGE': 'pêiji', 'PARAMETER': 'parâmiter', 'PASSWORD': 'pássuôrd',
     'POLICY': 'pólici', 'PROOF': 'prúfi', 'PROPERTY': 'próperti', 'REFRESH': 'rifréch', 'REFUSAL': 'rifiúzal',
-    'REQUIRED': 'requáiârd', 'ROW': 'rôuu', 'RULE': 'rúle', 'SAMPLE': 'sâmpol', 'SCOPE': 'scôupe',
+    'REQUIRED': 'requáiârd', 'ROW': 'rôuu', 'RULE': 'ruúle', 'SAMPLE': 'sâmpol', 'SCOPE': 'scôupe',
     'SECURITY': 'sequiúritchi', 'SERVICE': 'sérvici', 'SESSION': 'séchan', 'SHELL': 'chél', 'SMOKE': 'smôuk',
     'SOURCE': 'sórci', 'STATE': 'stêite', 'STRATEGY': 'strátedji', 'TAB': 'téb', 'TAX': 'técs',
     'TENANT': 'ténanti', 'TEST': 'tést', 'TITLE': 'táitou', 'TYPE': 'táip', 'UNIQUE': 'iuníqui', 'USER': 'iúzer',
-    'VALIDATION': 'validêichan', 'VALUE': 'véliu', 'VERSION': 'vêrchon'}
+    'VALIDATION': 'validêichan', 'VALUE': 'véliu', 'VERSION': 'vêrchon',
+    'ACCOUNT': 'acáunti', 'ACTION': 'écchon', 'ADVICE': 'adváis', 'ARCHIVE': 'árcaivi',
+    'AUTOCOMPLETE': 'autocomplít', 'BEAN': 'bíin', 'BINDING': 'báinding', 'BUILDER': 'bílder', 'COOKIE': 'cúki',
+    'DIALOG': 'dáialog', 'DIRECTIVE': 'dairéctiv', 'DRAFT': 'dréft', 'ENVIRONMENT': 'enváironment',
+    'EVALUATOR': 'iváliuêitor', 'FACTORY': 'féctôri', 'FORMLY': 'fórmili', 'GRID': 'gríd', 'GROUP': 'grúppi',
+    'HANDLER': 'réndler', 'HEADER': 'réder', 'HISTORY': 'rístori', 'HOST': 'rrôusti', 'LABEL': 'lêibôl',
+    'LIST': 'lísst', 'LISTENER': 'líssener', 'MAPPING': 'mépim', 'MERGE': 'mârdji', 'MESSAGE': 'méssedji',
+    'ORDER': 'órder', 'ORIGIN': 'óridjim', 'OUTBOX': 'áut-bócs', 'PANEL': 'pénel', 'PATH': 'péf',
+    'PERMISSION': 'permíssion', 'PICKER': 'píker', 'PREFERENCE': 'préferens', 'PROFILE': 'prôufail',
+    'PROVIDER': 'provâider', 'PROXY': 'prócsi', 'QUERY': 'cuéri', 'QUICK': 'cuíc', 'SCHEMA': 'squíma',
+    'SIZE': 'sáizi', 'SNAPSHOT': 'snépchót', 'SPRING': 'spríngui', 'STARTUP': 'istártâpi', 'STORAGE': 'stóredji',
+    'THROTTLE': 'trótol', 'TIMEZONE': 'táimzôun', 'UNSAVED': 'ânsêivd', 'VAULT': 'vólt', 'VIEW': 'viúl'}
 RESPELL.update(SMART_WORDS)
 RESPELL.update({word + 'S': spoken + 's' for word, spoken in SMART_WORDS.items() if word[-1] not in 'SXHY'})
 RESPELL.update({'COMPANIES': 'cômpanis', 'ENTITIES': 'éntitis', 'ENTRIES': 'éntchris', 'IDENTITIES': 'aidêntitchis',
                 'POLICIES': 'pólicis', 'PROPERTIES': 'própertis', 'STRATEGIES': 'strátedjis', 'ACCESSES': 'écsses',
-                'TAXES': 'técses', 'KEYS': 'quíis'})
-IDENTIFIER_RESPELL = {'ITEM': 'áitem', 'ITEMS': 'áitems', 'ROLE': 'rôuli', 'ROLES': 'rôulis'}
+                'TAXES': 'técses', 'KEYS': 'quíis', 'FACTORIES': 'féctôris', 'HISTORIES': 'rístoris',
+                'QUERIES': 'cuéris', 'PROXIES': 'prócsis', 'PATHS': 'péfs'})
+IDENTIFIER_RESPELL = {'ITEM': 'áitem', 'ITEMS': 'áitems', 'ROLE': 'rôuli', 'ROLES': 'rôulis', 'EDITOR': 'éditor',
+                      'EDITORS': 'éditors', 'INTERCEPTOR': 'interséptor', 'INTERCEPTORS': 'interséptors'}
 # A verb written like a noun that has an accent ("eu publico" and "o público"): without the accent the engine says the
 # noun, which it has heard more. The accent on the syllable the verb stresses makes it say the verb.
 RESPELL.update({'PUBLICO': 'publíco', 'INICIO': 'inicío', 'TERMINO': 'termíno', 'CALCULO': 'calcúlo',

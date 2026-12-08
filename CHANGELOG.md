@@ -7,6 +7,11 @@ Todas as mudanças que importam para quem usa o plugin `speak` ficam aqui. O for
 
 ## [Não lançado]
 
+## [0.37.1] - 2026-12-08
+
+### Corrigido
+- **Mais cinquenta palavras em inglês do código soam como entre programadores.** Entre elas estão builder, provider, handler, header, query, profile, path, proxy, snapshot e environment, além dos plurais. Algumas já escolhidas ganharam um jeito melhor de falar, como password, contract e collection. Editor e interceptor mudam só dentro de um nome de classe, porque também são palavras do português.
+
 ## [0.37.0] - 2026-12-04
 
 ### Adicionado
@@ -639,7 +644,8 @@ Todas as mudanças que importam para quem usa o plugin `speak` ficam aqui. O for
 ### Adicionado
 - Primeira versão do plugin `speak`: ganchos em Python, comandos de barra, tamanho do resumo e escolha da voz.
 
-[Não lançado]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.0...HEAD
+[Não lançado]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.1...HEAD
+[0.37.1]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.0...v0.37.1
 [0.37.0]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.7...v0.37.0
 [0.36.7]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.6...v0.36.7
 [0.36.6]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.5...v0.36.6

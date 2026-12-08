@@ -269,7 +269,7 @@ class Filter(unittest.TestCase):
     def test_a_numbered_list_says_the_number_of_each_item(self):
         # the number that marks an item was dropped: indented with a tab, with spaces or not, it is said, as a letter is
         self.assertEqual(speak.full_text('Decida:\n\t1. Data: segunda.\n   2) Horário.\n3. Flag ou não.\n12. Fim'),
-                         'Decida. um, Data: segunda. dois, Horário. três, flégui ou não. doze, Fim.')
+                         'Decida. um, Data: segunda. dois, Horário. três, fléég ou não. doze, Fim.')
         self.assertEqual(speak.full_text('> 1. citado\n## 2. Título\n- 3. dentro de um marcador'),
                          'um, citado. dois, Título. três, dentro de um marcador.')
         # a number that does not mark an item stays as it was
@@ -297,9 +297,11 @@ class Filter(unittest.TestCase):
         self.assertEqual(speak.clean('A policy e as policies do tenant, os Tests e as Keys.'),
                          'A pólici e as pólicis do ténanti, os tésts e as quíis.')
         self.assertEqual(speak.clean('O item continua em português.'), 'O item continua em português.')
+        self.assertEqual(speak.clean('O QueryBuilder e as queries do proxy.'), 'O cuéri bílder e as cuéris do prócsi.')
+        self.assertEqual(speak.clean('O editor e o EditorPanel.'), 'O editor e o éditor pénel.')
 
     def test_camel_case_names_are_split(self):
-        self.assertEqual(speak.clean('O PasswordPolicyService falhou.'), 'O pásuord pólici sérvici falhou.')
+        self.assertEqual(speak.clean('O PasswordPolicyService falhou.'), 'O pássuôrd pólici sérvici falhou.')
         self.assertEqual(speak.clean('o item e o ItemRoleMapper'), 'o item e o áitem rôuli méper')
         self.assertEqual(speak.clean('`DataDictionaryController`'), 'Data Dictionary contrôuler')
         self.assertEqual(speak.clean('XMLHttpRequest'), 'xisemeéle Http rikuést')
@@ -352,7 +354,7 @@ class Filter(unittest.TestCase):
         # CI and CD in English when the line is about software; the music CD stays "cedê"; CI/CD is not a path
         self.assertEqual(speak.clean('O pipeline de CI/CD quebrou.'), 'O páipi-láini de si ai si-dí quebrou.')
         self.assertEqual(speak.clean('Rodei o CI e o CD. Os CIs passaram.'), 'Rodei o si ai e o si-dí. Os si ais passaram.')
-        self.assertEqual(speak.clean('CI-CD no GitHub Actions'), 'si ai si-dí no guitirrâbe Actions')
+        self.assertEqual(speak.clean('CI-CD no GitHub Actions'), 'si ai si-dí no guitirrâbe écchons')
         self.assertEqual(speak.clean('O CD faz o deploy sozinho.'), 'O si-dí faz o deploy sozinho.')
         self.assertEqual(speak.clean('Gravei um CD de música.'), 'Gravei um cedê de música.')
         self.assertEqual(speak.clean('O CIA e o CDB.'), 'O ceiá e o cedebê.')
@@ -5001,7 +5003,7 @@ class Plugin(unittest.TestCase):
         self.assertEqual(hooks['modules'], ['./register.tsx'])
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'hooks', 'register.tsx')))
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'hooks', 'register.test.tsx')))
-        self.assertEqual(self.load('.claude-plugin', 'plugin.json')['version'], '0.37.0')
+        self.assertEqual(self.load('.claude-plugin', 'plugin.json')['version'], '0.37.1')
 
     def test_removed_pieces_are_gone(self):
         for rel in ('prompts', 'tests/test_speak_prompt.py', 'hooks/speak-cut.sh', 'skills'):
