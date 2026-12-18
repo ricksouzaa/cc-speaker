@@ -212,7 +212,7 @@ class Filter(unittest.TestCase):
     def test_acronyms_are_spelled_unless_said_as_a_word(self):
         self.assertEqual(speak.clean('O IBGE e a ANTT.'), 'O ibegeé e a aenetetê.')
         self.assertEqual(speak.clean('O SUS, o PIX e o NASA.'), 'O Sus, o Pics e o Nasa.')
-        self.assertEqual(speak.clean('CPF e CNPJ.'), 'cepeéfe e ceenepejóta.')
+        self.assertEqual(speak.clean('CPF e CNPJ.'), 'cepeéfe e cê-ene-pê-jóta.')
         self.assertEqual(speak.clean('O IPVA e o IPCA.'), 'O ipeveá e o ipeceá.')
         self.assertEqual(speak.clean('A API, o RH, o QA e a TI.'), 'A apeí, o erreagá, o queá e a teí.')
         self.assertEqual(speak.clean('Tarefa XII, capítulo IV.'), 'Tarefa doze, capítulo quatro.')
@@ -244,7 +244,7 @@ class Filter(unittest.TestCase):
                              'O Common sequiúritchi System e o modo Debug.')
             self.assertEqual(speak.clean('Os USERs e a FALHA.'), 'Os iúzers e a Falha.')
             # three letters stay an acronym, and so does one the dictionary has only as a name
-            self.assertEqual(speak.clean('O LOG, o IBGE e o CNPJ.'), 'O eleogê, o ibegeé e o ceenepejóta.')
+            self.assertEqual(speak.clean('O LOG, o IBGE e o CNPJ.'), 'O eleogê, o ibegeé e o cê-ene-pê-jóta.')
         with mock.patch.object(speak, 'DICTIONARIES', (os.path.join(tmp.name, 'none'),)), \
                 mock.patch.object(speak, '_dictionary', None):
             self.assertEqual(speak.clean('O SYSTEM.'), 'O esseipsilonesseteeême.')
@@ -274,6 +274,28 @@ class Filter(unittest.TestCase):
                          'um, citado. dois, Título. três, dentro de um marcador.')
         # a number that does not mark an item stays as it was
         self.assertEqual(speak.clean('2026 foi bom. 3.5 é a versão.'), 'dois mil e vinte e seis foi bom. três ponto cinco é a versão.')
+
+    def test_cnpj_and_icms_are_spelled_as_chosen_by_ear(self):
+        # the engine swallowed the last letters ("ceenepejóta" came out "cê-ene-pê"): hyphenated, chosen by ear by
+        # Ricardo on 18/12/2026, in capitals, in the plural, in small letters and inside a class name
+        self.assertEqual(speak.clean('O CNPJ e o ICMS da nota.'), 'O cê-ene-pê-jóta e o i-cê-eme-ésse da nota.')
+        self.assertEqual(speak.clean('Os CNPJs, o cnpj e o Icms.'), 'Os cê-ene-pê-jótas, o cê-ene-pê-jóta e o i-cê-eme-ésse.')
+        self.assertEqual(speak.clean('O CnpjService e o IcmsService.'),
+                         'O cê-ene-pê-jóta sérvici e o i-cê-eme-ésse sérvici.')
+        self.assertEqual(speak.clean('O ICMS-próprio e o CNPJ-base.'), 'O i-cê-eme-ésse-próprio e o cê-ene-pê-jóta-base.')
+
+    def test_a_slash_between_acronyms_is_said_as_or(self):
+        # "CPF/CNPJ" was dropped whole, taken for a path (dir/file)
+        self.assertEqual(speak.clean('Informe o CPF/CNPJ do cliente.'), 'Informe o cepeéfe ou cê-ene-pê-jóta do cliente.')
+        self.assertEqual(speak.clean('PF/PJ, CPFs/CNPJs e RG/CPF/CNH.'),
+                         'peéfe ou pejóta, cepeéfes ou cê-ene-pê-jótas e erregê ou cepeéfe ou ceeneagá.')
+        # one name is said without the "ou"; CI/CD keeps its own reading
+        self.assertEqual(speak.clean('A rede TCP/IP e o CI/CD.'), 'A rede tecepê ipê e o ' + speak.CI_SPOKEN + ' '
+                         + speak.CD_SPOKEN + '.')
+        self.assertEqual(speak.clean('O PIS/COFINS, o ICMS/ST, o CNPJ/MF e a OAB/SP.'),
+                         'O Pis Cofins, o i-cê-eme-ésse essetê, o cê-ene-pê-jóta emeéfe e a oabê essepê.')
+        # a path stays out, even one with capitals
+        self.assertEqual(speak.clean('Veja docs/API e /CPF/CNPJ e CPF/CNPJ.md agora.'), 'Veja e e agora.')
 
     def test_fiscal_documents_are_said_as_brazilians_say_them(self):
         # chosen by ear by Ricardo on 25/11/2026: the letters with an "i" at the end, hyphenated, and the "e" stressed
@@ -5003,7 +5025,7 @@ class Plugin(unittest.TestCase):
         self.assertEqual(hooks['modules'], ['./register.tsx'])
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'hooks', 'register.tsx')))
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'hooks', 'register.test.tsx')))
-        self.assertEqual(self.load('.claude-plugin', 'plugin.json')['version'], '0.37.1')
+        self.assertEqual(self.load('.claude-plugin', 'plugin.json')['version'], '0.37.2')
 
     def test_removed_pieces_are_gone(self):
         for rel in ('prompts', 'tests/test_speak_prompt.py', 'hooks/speak-cut.sh', 'skills'):

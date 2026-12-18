@@ -163,6 +163,13 @@ O plugin `speak` nasceu em 28/10/2026 da voz que vivia no ai-harness (versão `e
 - Ele ouviu "pipeline" como se escreve, não como em inglês. Com o transcritor, em 8 falas (Jane e Rafael, duas frases), sem e com o glossário de TI: "pipeline" 5 e 7 ("Piperine", "Pipilini"); "páiplaine", "páipláin", "páip-láin" e "paipláine" 8 e 8. Ficou "páiplaine", com a tônica onde o inglês a põe.
 - Na 0.35.6, de ouvido: o "páiplaine" ainda soou estranho, e nenhuma escrita soou exatamente como o inglês (o motor só fala português e anasala o "láin"). Ele ouviu oito: "páip-láin", "páipláin", "paip láin", "páiplain", "páipi-láini", "páiplaini", "páipe-láine" e "páip-laini". A melhor foi "páipi-láini", como o brasileiro fala; depois, "páipe-láine". Ficou "páipi-láini".
 
+## Decisões de 18/12/2026: CNPJ, ICMS e sigla com barra (0.37.2)
+
+- Ele ouviu CNPJ só como "CNP": soletrada numa palavra ("ceenepejóta"), o motor engolia o "jóta". De ouvido, na frase com a sigla no meio e no fim, ficou "cê-ene-pê-jóta", com hífens, contra "ceenepê-jóta" e "cê ene pê jóta". ICMS ("iceemeésse") também soava errado: ficou "i-cê-eme-ésse", contra "i-cê-emi-éssi" e "i-cê-eme-éci". As duas vão por `EAR_SPELLED` e pelo `RESPELL`, como o JSON, para valer também em "cnpj", "Cnpj", CnpjService e no plural.
+- Na primeira rodada ele não ouviu nada: alertas de outras sessões falavam por cima. Antes de tocar uma rodada, esperar o som em curso acabar (`pw-top` sem `aplay` nem `pw-play` tocando).
+- "CPF/CNPJ" sumia inteiro da fala, tomado por caminho (dir/file). Escolha dele: a barra entre siglas é dita "ou" ("CPF ou CNPJ"). Sem o "ou", com espaço, os pares que são um nome só (`JOINED_ACRONYMS`: TCP/IP, PIS/COFINS, PIS/PASEP, ICMS/ST, CNPJ/MF, CPF/MF, UI/UX, AM/PM) e um conselho com o estado (OAB/SP, CRM/RJ); essa lista foi decisão minha, não dele. Um caminho de verdade (/CPF/CNPJ, CPF/CNPJ.md) continua fora. Limite conhecido: em minúsculas ("cpf/cnpj") ainda some, tomado por caminho.
+- Não conferido: se o J ou outra letra do fim também some em outras siglas (PJ, STJ, CNJ). Se ele ouvir, a mudança geral seria nos nomes das letras, e é decisão dele.
+
 ## Decisões de 25/11/2026: documentos fiscais (0.36.3)
 
 - Ele notou BPe, NFe, NFCe e os outros documentos fiscais lidos errado: com letras minúsculas no meio o motor lia como palavra, e com hífen (NF-e) o último "e" saía "e" e não "é". Uma regra só cobre a família (duas a quatro maiúsculas e um "e", com hífen ou sem, e o plural): `fiscal_documents`, antes das siglas.

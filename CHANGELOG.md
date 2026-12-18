@@ -7,6 +7,12 @@ Todas as mudanças que importam para quem usa o plugin `speak` ficam aqui. O for
 
 ## [Não lançado]
 
+## [0.37.2] - 2026-12-18
+
+### Corrigido
+- **CNPJ e ICMS saem inteiros.** A voz engolia o fim das duas siglas: CNPJ saía só "cê-ene-pê". Agora são ditas letra por letra, separadas, "cê-ene-pê-jóta" e "i-cê-eme-ésse", do jeito escolhido de ouvido. Vale também no plural (CNPJs), em minúsculas e dentro de um nome de classe (CnpjService).
+- **"CPF/CNPJ" não some mais da fala.** Duas siglas separadas por barra eram confundidas com um caminho de arquivo e ficavam de fora; agora a barra é dita "ou": "CPF ou CNPJ", "PF ou PJ". Pares que formam um nome só, como TCP/IP, PIS/COFINS, ICMS/ST e OAB/SP, são ditos sem o "ou".
+
 ## [0.37.1] - 2026-12-08
 
 ### Corrigido
@@ -644,7 +650,8 @@ Todas as mudanças que importam para quem usa o plugin `speak` ficam aqui. O for
 ### Adicionado
 - Primeira versão do plugin `speak`: ganchos em Python, comandos de barra, tamanho do resumo e escolha da voz.
 
-[Não lançado]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.1...HEAD
+[Não lançado]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.2...HEAD
+[0.37.2]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.1...v0.37.2
 [0.37.1]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.0...v0.37.1
 [0.37.0]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.7...v0.37.0
 [0.36.7]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.6...v0.36.7

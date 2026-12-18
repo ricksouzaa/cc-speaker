@@ -680,6 +680,11 @@ WORD_ACRONYMS = frozenset((
     'DETRAN PROCON SAMU UPA SEBRAE SENAI SENAC SESI SESC SENAT SENAR '
     'PIS PASEP COFINS PIB CEP FUNDEB SERPRO DATAPREV PETROBRAS EMBRAER EMBRAPA EMBRATEL FUNASA PAC TED SAC REST '
     'GET POST PUT DELETE PATCH').split())
+# Acronyms whose last letters the engine swallowed when spelled in one word: CNPJ ("ceenepejóta") came out
+# "cê-ene-pê", and ICMS wrong too, heard by Ricardo on 18/12/2026. Hyphenated, chosen by ear over the same letters
+# glued ("ceenepê-jóta") or apart ("cê ene pê jóta"), and over "i-cê-emi-éssi" and "i-cê-eme-éci". Said through
+# RESPELL, at the end of `clean`, so that "cnpj", "Cnpj" and CnpjService go the same way.
+EAR_SPELLED = {'CNPJ': 'cê-ene-pê-jóta', 'CNPJS': 'cê-ene-pê-jótas', 'ICMS': 'i-cê-eme-ésse'}
 # Words often written all in capitals, which are neither acronyms to spell nor Roman numerals (MIX, MIL).
 CAPITAL_WORDS = frozenset(('NOTA AVISO NUNCA SEMPRE TODO TODOS TODAS ERRO DICA NADA TUDO AGORA ANTES DEPOIS README '
                            'MIX MIL').split())
@@ -755,6 +760,8 @@ def spelled_acronyms(text):
     def spell(match):
         word, plural = match.group(1), match.group(2)
         tail = plural + (' ' if match.group(3) else '')
+        if word in EAR_SPELLED:  # here, and not only in RESPELL, so that CNPJ-base keeps it
+            return EAR_SPELLED.get(word + plural.upper(), EAR_SPELLED[word] + plural) + tail[len(plural):]
         if word in WORD_ACRONYMS or word in CAPITAL_WORDS or word in own or dictionary_word(word):
             return word.capitalize() + tail
         if not plural and ROMAN.fullmatch(word) and re.fullmatch('[IVX]+|[IVXL]{3,}|[IVXLCDM]{4,}', word):
@@ -835,6 +842,7 @@ RESPELL.update({'JSON': 'djêison', 'JSONS': 'djêisons', 'ANTHROPIC': 'êntróp
 # Board, heard wrong by Ricardo on 01/12/2026: the "o" is closed, as in "ô". "bôurd", chosen by ear over "bôrd",
 # "bôrdi" and "bôrde".
 RESPELL.update({'BOARD': 'bôurd', 'BOARDS': 'bôurds'})
+RESPELL.update(EAR_SPELLED)
 # The English names of the Smart Platform code (classes, annotations, components), chosen by ear by Ricardo between
 # 01/12 and 08/12/2026 on two pages with three spellings each, in the sentence "Abri o ... ontem."; the plural adds the
 # "s". Left as the engine says them: date, select, sort, aspect, breadcrumb, catalog, dictionary, machine, metadata,
@@ -903,6 +911,22 @@ def english_ci_cd(text):
     return re.sub(r'(?<![\w-])CI(s?)(?![\w-])', CI_SPOKEN + r'\1', text)
 
 
+# Pairs that name one thing, said without the "ou" (acronyms_or); so is a professional council with its state (OAB/SP).
+JOINED_ACRONYMS = frozenset(('TCP/IP', 'PIS/COFINS', 'PIS/PASEP', 'ICMS/ST', 'CNPJ/MF', 'CPF/MF', 'UI/UX', 'AM/PM'))
+COUNCILS = frozenset(('OAB', 'CRM', 'CRC', 'CREA', 'CRP', 'CRO', 'CRF'))
+
+
+def acronyms_or(text):
+    """CPF/CNPJ -> "CPF ou CNPJ": a slash between acronyms is said "ou"; written so, it was dropped whole, taken for
+    a path (dir/file). One name (TCP/IP, PIS/COFINS, OAB/SP) is said without it. A path (/CPF/CNPJ, CPF/CNPJ.md) is
+    left to be dropped."""
+    def say(match):
+        parts = match.group(0).split('/')
+        one = len(parts) == 2 and (match.group(0) in JOINED_ACRONYMS or parts[0] in COUNCILS and len(parts[1]) == 2)
+        return (' ' if one else ' ou ').join(parts)
+    return re.sub(r'(?<![\w/.~-])[A-Z]{2,6}s?(?:/[A-Z]{2,6}s?)+(?![\w/-])(?!\.\w)', say, text)
+
+
 SUFFIXES = {'rc': 'érre cê', 'beta': 'beta', 'alpha': 'alfa'}  # 0.25.0-rc1
 
 
@@ -959,6 +983,7 @@ def clean(text):
     text = re.sub(r'(?<![\w.-])' + VERSION + r'(?![\w-]|\.\d)', _version_spoken, text)  # 0.9.1, v2.1.312
     text = re.sub(r'\bHEAD\b', '', text)
     text = english_ci_cd(text)
+    text = acronyms_or(text)
     text = fiscal_documents(text)
     text = split_names(text)
     text = spelled_acronyms(text)
