@@ -163,6 +163,10 @@ O plugin `speak` nasceu em 28/10/2026 da voz que vivia no ai-harness (versão `e
 - Ele ouviu "pipeline" como se escreve, não como em inglês. Com o transcritor, em 8 falas (Jane e Rafael, duas frases), sem e com o glossário de TI: "pipeline" 5 e 7 ("Piperine", "Pipilini"); "páiplaine", "páipláin", "páip-láin" e "paipláine" 8 e 8. Ficou "páiplaine", com a tônica onde o inglês a põe.
 - Na 0.35.6, de ouvido: o "páiplaine" ainda soou estranho, e nenhuma escrita soou exatamente como o inglês (o motor só fala português e anasala o "láin"). Ele ouviu oito: "páip-láin", "páipláin", "paip láin", "páiplain", "páipi-láini", "páiplaini", "páipe-láine" e "páip-laini". A melhor foi "páipi-láini", como o brasileiro fala; depois, "páipe-láine". Ficou "páipi-láini".
 
+## Decisões de 18/12/2026: RENAVE dito como palavra (0.37.3)
+
+- Pedido dele: RENAVE é falado como palavra, não soletrado (saía "erreeeneaveé", por ter seis letras). Entrou em `WORD_ACRONYMS` e sai "Renave", como o RENAVAM, que com sete letras já era dito como palavra.
+
 ## Decisões de 18/12/2026: CNPJ, ICMS e sigla com barra (0.37.2)
 
 - Ele ouviu CNPJ só como "CNP": soletrada numa palavra ("ceenepejóta"), o motor engolia o "jóta". De ouvido, na frase com a sigla no meio e no fim, ficou "cê-ene-pê-jóta", com hífens, contra "ceenepê-jóta" e "cê ene pê jóta". ICMS ("iceemeésse") também soava errado: ficou "i-cê-eme-ésse", contra "i-cê-emi-éssi" e "i-cê-eme-éci". As duas vão por `EAR_SPELLED` e pelo `RESPELL`, como o JSON, para valer também em "cnpj", "Cnpj", CnpjService e no plural.

@@ -303,6 +303,8 @@ class Filter(unittest.TestCase):
                          'A eni-efi-é, a eni-efi-é, a bê-pê-é, a eni-efi-cê-é, o emi-dê-efi-é e a ene-éfi-éci-é.')
         self.assertEqual(speak.clean('O CTe e os CT-es.'), 'O cêtê-é e os cêtê-és.')
         self.assertEqual(speak.clean('O DANFE, o DACTE e a SEFAZ.'), 'O Danfe, o Dacte e a Sefaz.')
+        # asked by Ricardo on 18/12/2026: RENAVE is said as a word, as RENAVAM already was
+        self.assertEqual(speak.clean('O RENAVE e o RENAVAM.'), 'O Renave e o Renavam.')
         # a word with a capital and an e, or an acronym without it, stays as it was
         self.assertEqual(speak.clean('Se o IBGE e a NF.'), 'Se o ibegeé e a eneéfe.')
 
@@ -5025,7 +5027,7 @@ class Plugin(unittest.TestCase):
         self.assertEqual(hooks['modules'], ['./register.tsx'])
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'hooks', 'register.tsx')))
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'hooks', 'register.test.tsx')))
-        self.assertEqual(self.load('.claude-plugin', 'plugin.json')['version'], '0.37.2')
+        self.assertEqual(self.load('.claude-plugin', 'plugin.json')['version'], '0.37.3')
 
     def test_removed_pieces_are_gone(self):
         for rel in ('prompts', 'tests/test_speak_prompt.py', 'hooks/speak-cut.sh', 'skills'):

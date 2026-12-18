@@ -7,6 +7,11 @@ Todas as mudanças que importam para quem usa o plugin `speak` ficam aqui. O for
 
 ## [Não lançado]
 
+## [0.37.3] - 2026-12-18
+
+### Corrigido
+- **RENAVE é dito como palavra.** A sigla era soletrada letra por letra; agora sai "Renave", do jeito que se fala, como já acontecia com o RENAVAM.
+
 ## [0.37.2] - 2026-12-18
 
 ### Corrigido
@@ -650,7 +655,8 @@ Todas as mudanças que importam para quem usa o plugin `speak` ficam aqui. O for
 ### Adicionado
 - Primeira versão do plugin `speak`: ganchos em Python, comandos de barra, tamanho do resumo e escolha da voz.
 
-[Não lançado]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.2...HEAD
+[Não lançado]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.3...HEAD
+[0.37.3]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.2...v0.37.3
 [0.37.2]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.1...v0.37.2
 [0.37.1]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.0...v0.37.1
 [0.37.0]: https://github.com/ricksouzaa/cc-speaker/compare/v0.36.7...v0.37.0
