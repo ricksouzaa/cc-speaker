@@ -7,6 +7,11 @@ Todas as mudanças que importam para quem usa o plugin `speak` ficam aqui. O for
 
 ## [Não lançado]
 
+## [0.37.6] - 2026-12-26
+
+### Corrigido
+- **Cowl soa mais natural.** Continua dito como falam os aeromodelistas no Brasil, agora na forma escolhida de ouvido entre cinco, no lugar do "cou" da 0.37.4, que soava estranho.
+
 ## [0.37.5] - 2026-12-26
 
 ### Corrigido
@@ -666,7 +671,8 @@ Todas as mudanças que importam para quem usa o plugin `speak` ficam aqui. O for
 ### Adicionado
 - Primeira versão do plugin `speak`: ganchos em Python, comandos de barra, tamanho do resumo e escolha da voz.
 
-[Não lançado]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.5...HEAD
+[Não lançado]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.6...HEAD
+[0.37.6]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.5...v0.37.6
 [0.37.5]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.4...v0.37.5
 [0.37.4]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.3...v0.37.4
 [0.37.3]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.2...v0.37.3

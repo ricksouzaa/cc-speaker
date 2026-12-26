@@ -848,10 +848,11 @@ RESPELL.update({'BOARD': 'bôurd', 'BOARDS': 'bôurds'})
 # "esquina" and alone as "esqui" (the ski), "ésque" as ESC in 5 of 6; longarina was heard as the word both ways, the
 # transcriber surer of it with the accent (0.65 and 0.79 on average). PA18 is respelt in `clean`:
 # "peá", chosen by ear by Ricardo over "pê-á", "pê á", "pê, á" and "pêá". Treliça and rente,
-# also doubtful, were left as written: no spelling tried did better. Cowl is "cou", given by Ricardo: the
-# way Brazilian aeromodellers say it ("capô" is another part of the aeroplane).
+# also doubtful, were left as written: no spelling tried did better. Cowl is said "cou",
+# the way Brazilian aeromodellers do ("capô" is another part of the aeroplane): written "cow", chosen by ear by Ricardo
+# over "cou" ("ficou estranho"), "côl", "cóu" and "couu".
 RESPELL.update({'PIPER': 'páiper', 'AILERON': 'ailerôn', 'AILERONS': 'ailerôns', 'LONGARINA': 'longarína',
-                'LONGARINAS': 'longarínas', 'COWL': 'cou', 'COWLS': 'cous', 'ESC': 'ésque', 'ESCS': 'ésques'})
+                'LONGARINAS': 'longarínas', 'COWL': 'cow', 'COWLS': 'cows', 'ESC': 'ésque', 'ESCS': 'ésques'})
 RESPELL.update(EAR_SPELLED)
 # The English names of the Smart Platform code (classes, annotations, components), chosen by ear by Ricardo between
 # 01/12 and 08/12/2026 on two pages with three spellings each, in the sentence "Abri o ... ontem."; the plural adds the
