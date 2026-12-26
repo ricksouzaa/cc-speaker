@@ -166,6 +166,7 @@ O plugin `speak` nasceu em 28/10/2026 da voz que vivia no ai-harness (versão `e
 ## Decisões de 26/12/2026: a narração do PA18 (0.37.4)
 
 - Ele ouviu errado, na narração do vídeo do PA18 (voz Eve), Piper, PA18, aileron, longarina e cowl, e pediu ESC como uma palavra só, "mais ou menos ésqui". Ficaram "páiper", "pê-á dezoito", "ailerôn", "longarína", "cou" e "ésque". O "cou" foi ele quem deu, como falam os aeromodelistas no Brasil; não trocar por "capô", que é outra peça do avião, nem por "côu", que o transcritor ouviu "cu". As outras foram escolhidas pelo transcritor nas frases do roteiro, ainda sem o ouvido dele. "Ésqui" foi rejeitado porque, antes de "na lateral", era ouvido "esquina" (2 de 2) e, sozinho, "esqui"; "ésque" foi ouvido como ESC em 5 de 6.
+- Na 0.37.5, de ouvido, o PA: "peá", emendado, contra "pê-á" (o da 0.37.4, "não ficou legal"), "pê á", "pê, á" e "pêá".
 - Limite do transcritor: ele conhece "longarina" e a escreve certa mesmo quando soa estranha. O que mudou foi a certeza dele na palavra: 0,65 em média sem o acento e 0,79 com ele.
 - "Treliça" (ouvida "triíça", "trilhiza") e "rente" (ouvida "rende") também pareceram erradas, mas nenhuma grafia testada foi melhor; ficaram como se escrevem, à espera do ouvido dele.
 - O motor não repete a fala: o mesmo texto sai um pouco diferente a cada geração. Numa narração gravada, vale gravar de novo o trecho em que uma palavra saiu mal.

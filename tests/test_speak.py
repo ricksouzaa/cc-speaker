@@ -387,7 +387,7 @@ class Filter(unittest.TestCase):
                          'O cou do páiper, a longarína, as longarínas, o ailerôn e os ailerôns.')
         for written in ('PA18', 'PA-18', 'PA 18', 'P A 18', 'P A dezoito', 'PA dezoito', 'pa-18', '`PA-18`'):
             self.assertEqual(speak.clean('Este é o Piper %s, versão um.' % written),
-                             'Este é o páiper pê-á dezoito, versão um.', written)
+                             'Este é o páiper peá dezoito, versão um.', written)
         self.assertEqual(speak.clean('Belém, PA, e PA180.'), 'Belém, peá, e peá cento e oitenta.')  # not the aeroplane
         # ESC, the speed controller and the key, is said as a word, not spelled
         self.assertEqual(speak.clean('O ESC na lateral, dois ESCs, e a tecla Esc.'),
@@ -5037,7 +5037,7 @@ class Plugin(unittest.TestCase):
         self.assertEqual(hooks['modules'], ['./register.tsx'])
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'hooks', 'register.tsx')))
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'hooks', 'register.test.tsx')))
-        self.assertEqual(self.load('.claude-plugin', 'plugin.json')['version'], '0.37.4')
+        self.assertEqual(self.load('.claude-plugin', 'plugin.json')['version'], '0.37.5')
 
     def test_removed_pieces_are_gone(self):
         for rel in ('prompts', 'tests/test_speak_prompt.py', 'hooks/speak-cut.sh', 'skills'):
