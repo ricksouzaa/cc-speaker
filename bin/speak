@@ -679,7 +679,7 @@ WORD_ACRONYMS = frozenset((
     'FUNAI ANVISA ANATEL ANEEL ANAC ANTAQ IBAMA INMET INPE INMETRO BACEN COPOM SELIC CADE ABIN '
     'DETRAN PROCON SAMU UPA SEBRAE SENAI SENAC SESI SESC SENAT SENAR '
     'PIS PASEP COFINS PIB CEP FUNDEB SERPRO DATAPREV PETROBRAS EMBRAER EMBRAPA EMBRATEL FUNASA PAC TED SAC REST '
-    'GET POST PUT DELETE PATCH').split())
+    'GET POST PUT DELETE PATCH ESC').split())
 # Acronyms whose last letters the engine swallowed when spelled in one word: CNPJ ("ceenepejóta") came out
 # "cê-ene-pê", and ICMS wrong too, heard by Ricardo on 18/12/2026. Hyphenated, chosen by ear over the same letters
 # glued ("ceenepê-jóta") or apart ("cê ene pê jóta"), and over "i-cê-emi-éssi" and "i-cê-eme-éci". Said through
@@ -842,6 +842,15 @@ RESPELL.update({'JSON': 'djêison', 'JSONS': 'djêisons', 'ANTHROPIC': 'êntróp
 # Board, heard wrong by Ricardo on 01/12/2026: the "o" is closed, as in "ô". "bôurd", chosen by ear over "bôrd",
 # "bôrdi" and "bôrde".
 RESPELL.update({'BOARD': 'bôurd', 'BOARDS': 'bôurds'})
+# The narration of the PA18 model aeroplane, heard wrong by Ricardo on 26/12/2026: Piper, PA18, aileron, longarina and
+# cowl. ESC (the speed controller) he asked to hear as one word, "roughly ésqui"; so is the key Esc. Chosen with the
+# transcriber on the sentences of the narration, in Eve, not yet by ear: "ésqui" before "na lateral" was heard as
+# "esquina" and alone as "esqui" (the ski), "ésque" as ESC in 5 of 6; longarina was heard as the word both ways, the
+# transcriber surer of it with the accent (0.65 and 0.79 on average). PA18 is respelt in `clean`. Treliça and rente,
+# also doubtful, were left as written: no spelling tried did better. Cowl is "cou", given by Ricardo: the
+# way Brazilian aeromodellers say it ("capô" is another part of the aeroplane).
+RESPELL.update({'PIPER': 'páiper', 'AILERON': 'ailerôn', 'AILERONS': 'ailerôns', 'LONGARINA': 'longarína',
+                'LONGARINAS': 'longarínas', 'COWL': 'cou', 'COWLS': 'cous', 'ESC': 'ésque', 'ESCS': 'ésques'})
 RESPELL.update(EAR_SPELLED)
 # The English names of the Smart Platform code (classes, annotations, components), chosen by ear by Ricardo between
 # 01/12 and 08/12/2026 on two pages with three spellings each, in the sentence "Abri o ... ontem."; the plural adds the
@@ -974,6 +983,7 @@ def clean(text):
     text = re.sub(r'!?\[([^\]]*)\]\([^)]*\)', r'\1', text)  # [label](url) -> label
     text = re.sub(r'(?i)(?<![\w-])commons-lang(3)?(?![\w-])', lambda m: 'cómons léng' + (' três' if m.group(1) else ''),
                   text)  # commons-lang3 even between backticks: not taken for a code name, which is dropped
+    text = re.sub(r'(?i)(`?)(?<![\w-])(?:PA[ -]?|P A )(18|dezoito)(?![\w-])\1', r'pê-á \2', text)  # the Piper PA18, PA-18
     text = re.sub(r'`([^`]*)`', _slash_in_code, text)
     text = re.sub(r'`([^`]*)`', _inline_code, text)
     text = re.sub(r'https?://\S+', '', text)

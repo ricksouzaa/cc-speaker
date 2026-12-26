@@ -382,6 +382,16 @@ class Filter(unittest.TestCase):
         self.assertEqual(speak.clean('O CD faz o deploy sozinho.'), 'O si-dí faz o deploy sozinho.')
         self.assertEqual(speak.clean('Gravei um CD de música.'), 'Gravei um cedê de música.')
         self.assertEqual(speak.clean('O CIA e o CDB.'), 'O ceiá e o cedebê.')
+        # the PA18 model aeroplane, heard wrong by Ricardo in a narration on 26/12/2026
+        self.assertEqual(speak.clean('O cowl do Piper, a longarina, as longarinas, o aileron e os Ailerons.'),
+                         'O cou do páiper, a longarína, as longarínas, o ailerôn e os ailerôns.')
+        for written in ('PA18', 'PA-18', 'PA 18', 'P A 18', 'P A dezoito', 'PA dezoito', 'pa-18', '`PA-18`'):
+            self.assertEqual(speak.clean('Este é o Piper %s, versão um.' % written),
+                             'Este é o páiper pê-á dezoito, versão um.', written)
+        self.assertEqual(speak.clean('Belém, PA, e PA180.'), 'Belém, peá, e peá cento e oitenta.')  # not the aeroplane
+        # ESC, the speed controller and the key, is said as a word, not spelled
+        self.assertEqual(speak.clean('O ESC na lateral, dois ESCs, e a tecla Esc.'),
+                         'O ésque na lateral, dois ésques, e a tecla ésque.')
         # part of a longer word or of a hyphenated name: left alone; and so is any other English word
         self.assertEqual(speak.clean('O debug, o anti-bug e o deploy.'), 'O debug, o anti-bug e o deploy.')
         self.assertEqual(speak.clean('Nada em inglês aqui.'), 'Nada em inglês aqui.')
@@ -5027,7 +5037,7 @@ class Plugin(unittest.TestCase):
         self.assertEqual(hooks['modules'], ['./register.tsx'])
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'hooks', 'register.tsx')))
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'hooks', 'register.test.tsx')))
-        self.assertEqual(self.load('.claude-plugin', 'plugin.json')['version'], '0.37.3')
+        self.assertEqual(self.load('.claude-plugin', 'plugin.json')['version'], '0.37.4')
 
     def test_removed_pieces_are_gone(self):
         for rel in ('prompts', 'tests/test_speak_prompt.py', 'hooks/speak-cut.sh', 'skills'):

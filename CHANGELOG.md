@@ -7,6 +7,12 @@ Todas as mudanças que importam para quem usa o plugin `speak` ficam aqui. O for
 
 ## [Não lançado]
 
+## [0.37.4] - 2026-12-26
+
+### Corrigido
+- **Palavras de aeromodelismo ganham pronúncia própria.** Piper sai "páiper", cowl "cou", aileron "ailerôn" e longarina "longarína", além dos plurais. PA18 sai "pê-á dezoito", escrito junto, com hífen, com espaço ou por extenso.
+- **ESC é dito como uma palavra, "ésque", sem soletrar.** Vale para o controlador de velocidade e para a tecla Esc.
+
 ## [0.37.3] - 2026-12-18
 
 ### Corrigido
@@ -655,7 +661,8 @@ Todas as mudanças que importam para quem usa o plugin `speak` ficam aqui. O for
 ### Adicionado
 - Primeira versão do plugin `speak`: ganchos em Python, comandos de barra, tamanho do resumo e escolha da voz.
 
-[Não lançado]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.3...HEAD
+[Não lançado]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.4...HEAD
+[0.37.4]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.3...v0.37.4
 [0.37.3]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.2...v0.37.3
 [0.37.2]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.1...v0.37.2
 [0.37.1]: https://github.com/ricksouzaa/cc-speaker/compare/v0.37.0...v0.37.1

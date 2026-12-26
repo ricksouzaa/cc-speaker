@@ -163,6 +163,14 @@ O plugin `speak` nasceu em 28/10/2026 da voz que vivia no ai-harness (versão `e
 - Ele ouviu "pipeline" como se escreve, não como em inglês. Com o transcritor, em 8 falas (Jane e Rafael, duas frases), sem e com o glossário de TI: "pipeline" 5 e 7 ("Piperine", "Pipilini"); "páiplaine", "páipláin", "páip-láin" e "paipláine" 8 e 8. Ficou "páiplaine", com a tônica onde o inglês a põe.
 - Na 0.35.6, de ouvido: o "páiplaine" ainda soou estranho, e nenhuma escrita soou exatamente como o inglês (o motor só fala português e anasala o "láin"). Ele ouviu oito: "páip-láin", "páipláin", "paip láin", "páiplain", "páipi-láini", "páiplaini", "páipe-láine" e "páip-laini". A melhor foi "páipi-láini", como o brasileiro fala; depois, "páipe-láine". Ficou "páipi-láini".
 
+## Decisões de 26/12/2026: a narração do PA18 (0.37.4)
+
+- Ele ouviu errado, na narração do vídeo do PA18 (voz Eve), Piper, PA18, aileron, longarina e cowl, e pediu ESC como uma palavra só, "mais ou menos ésqui". Ficaram "páiper", "pê-á dezoito", "ailerôn", "longarína", "cou" e "ésque". O "cou" foi ele quem deu, como falam os aeromodelistas no Brasil; não trocar por "capô", que é outra peça do avião, nem por "côu", que o transcritor ouviu "cu". As outras foram escolhidas pelo transcritor nas frases do roteiro, ainda sem o ouvido dele. "Ésqui" foi rejeitado porque, antes de "na lateral", era ouvido "esquina" (2 de 2) e, sozinho, "esqui"; "ésque" foi ouvido como ESC em 5 de 6.
+- Limite do transcritor: ele conhece "longarina" e a escreve certa mesmo quando soa estranha. O que mudou foi a certeza dele na palavra: 0,65 em média sem o acento e 0,79 com ele.
+- "Treliça" (ouvida "triíça", "trilhiza") e "rente" (ouvida "rende") também pareceram erradas, mas nenhuma grafia testada foi melhor; ficaram como se escrevem, à espera do ouvido dele.
+- O motor não repete a fala: o mesmo texto sai um pouco diferente a cada geração. Numa narração gravada, vale gravar de novo o trecho em que uma palavra saiu mal.
+- Quem chama o motor direto (`speak_pocket.Server`) não passa pelo dicionário, que fica em `clean`, no `bin/speak`: é preciso chamar `clean` antes. O motor não guarda pronúncia nenhuma e não precisa ser recarregado.
+
 ## Decisões de 18/12/2026: RENAVE dito como palavra (0.37.3)
 
 - Pedido dele: RENAVE é falado como palavra, não soletrado (saía "erreeeneaveé", por ter seis letras). Entrou em `WORD_ACRONYMS` e sai "Renave", como o RENAVAM, que com sete letras já era dito como palavra.
